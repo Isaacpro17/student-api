@@ -1,12 +1,16 @@
 const express = require('express');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./config/swagger');
+
 const studentRoutes = require('./routes/studentRoutes');
-// Stub import for authRoutes since it is mounted below
 const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
-// Middleware
 app.use(express.json());
+
+// Swagger Documentation Route
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Routes
 app.use('/api/students', studentRoutes);
